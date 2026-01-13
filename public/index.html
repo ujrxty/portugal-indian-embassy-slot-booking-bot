@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embassy Appointment Bot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="india-flag">
+                    <div class="flag-stripe orange"></div>
+                    <div class="flag-stripe white">
+                        <div class="ashoka-chakra"></div>
+                    </div>
+                    <div class="flag-stripe green"></div>
+                </div>
+                <h1>Embassy Appointment Bot</h1>
+            </div>
+            <div class="status-badge" id="status-badge">
+                <span class="status-dot"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Profiles -->
+            <section class="panel profiles-panel">
+                <div class="panel-header">
+                    <h2>Profiles</h2>
+                    <button class="btn btn-primary" id="add-profile-btn">+ Add Profile</button>
+                </div>
+                <div class="profiles-list" id="profiles-list">
+                    <!-- Profiles will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Right Panel - Bot Control & Logs -->
+            <section class="panel control-panel">
+                <!-- Bot Status -->
+                <div class="bot-status" id="bot-status">
+                    <div class="status-header">
+                        <h2>Bot Status</h2>
+                        <span class="current-step" id="current-step">IDLE</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text">Ready to start</div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="control-buttons">
+                    <button class="btn btn-success btn-large" id="start-btn" disabled>
+                        <span class="btn-icon">▶</span> Start Bot
+                    </button>
+                    <button class="btn btn-danger btn-large" id="stop-btn" disabled>
+                        <span class="btn-icon">■</span> Stop Bot
+                    </button>
+                </div>
+
+                <!-- Logs -->
+                <div class="logs-container">
+                    <div class="logs-header">
+                        <h3>Live Logs</h3>
+                        <button class="btn btn-small" id="clear-logs-btn">Clear</button>
+                    </div>
+                    <div class="logs" id="logs">
+                        <div class="log-entry info">Welcome! Add a profile and click Start to begin.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- OTP Modal -->
+        <div class="modal" id="otp-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📱 Enter OTP</h2>
+                </div>
+                <div class="modal-body">
+                    <p>Check your phone for the 6-digit OTP code</p>
+                    <div class="otp-inputs">
+                        <input type="text" maxlength="1" class="otp-input" data-index="0">
+                        <input type="text" maxlength="1" class="otp-input" data-index="1">
+                        <input type="text" maxlength="1" class="otp-input" data-index="2">
+                        <input type="text" maxlength="1" class="otp-input" data-index="3">
+                        <input type="text" maxlength="1" class="otp-input" data-index="4">
+                        <input type="text" maxlength="1" class="otp-input" data-index="5">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="submit-otp-btn">Submit OTP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Profile Modal -->
+        <div class="modal" id="profile-modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h2 id="profile-modal-title">Add New Profile</h2>
+                    <button class="modal-close" id="close-profile-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="profile-form">
+                        <input type="hidden" id="profile-id">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-name">Profile Name</label>
+                                <input type="text" id="profile-name" placeholder="e.g., John Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-arn">ARN Number</label>
+                                <input type="text" id="profile-arn" placeholder="XX-XXXXXXXXXX" maxlength="13" required>
+                                <small>Format: 2 letters, dash, 10 digits</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-passport">Passport Number</label>
+                                <input type="text" id="profile-passport" placeholder="AB123456" maxlength="8" required>
+                                <small>8 alphanumeric characters</small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-firstname">First Name</label>
+                                <input type="text" id="profile-firstname" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-lastname">Last Name</label>
+                                <input type="text" id="profile-lastname" placeholder="Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-phone">Phone Number</label>
+                                <input type="text" id="profile-phone" placeholder="+351XXXXXXXXX" required>
+                                <small>Portugal format with country code</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email">Email</label>
+                                <input type="email" id="profile-email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-service">Service Type</label>
+                                <select id="profile-service" required>
+                                    <option value="renewal">Renewal of Passport</option>
+                                    <option value="lost">Lost Passport</option>
+                                    <option value="damaged">Damaged Passport</option>
+                                    <option value="fresh">Fresh Passport</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancel-profile-btn">Cancel</button>
+                    <button class="btn btn-primary" id="save-profile-btn">Save Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

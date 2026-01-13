@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(clear)",
+      "Bash(node embassy-bot-correct.js:*)",
+      "Bash(npm install:*)",
+      "Bash(node:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(cmd /c \"taskkill /PID 12540 /F\")",
+      "Bash(powershell -Command \"Stop-Process -Id 12540 -Force\")",
+      "Bash(timeout:*)",
+      "Bash(curl:*)",
+      "Bash(powershell:*)",
+      "Bash(git init:*)",
+      "Bash(gh auth:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)"
+    ]
+  }
+}

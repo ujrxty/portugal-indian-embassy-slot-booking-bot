@@ -1,0 +1,28 @@
+{
+  "name": "embassy-appointment-bot",
+  "version": "2.0.0",
+  "description": "Automated Indian Embassy Portugal appointment booking bot with Puppeteer",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node embassy-bot-correct.js",
+    "gui": "node server.js",
+    "test": "node bot.js --test"
+  },
+  "keywords": [
+    "embassy",
+    "appointment",
+    "automation",
+    "puppeteer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^21.6.1",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "chalk": "^4.1.2",
+    "node-notifier": "^10.0.1",
+    "express": "^4.18.2",
+    "ws": "^8.14.2"
+  }
+}
